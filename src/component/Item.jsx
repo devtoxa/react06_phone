@@ -24,12 +24,15 @@ function Item({ contact, onDelete, onEdit }) {
             <li className="Item">
                 <form>
                     <span>{form.id}</span>
-                    <div><input value={form.name} name="name" onChange={handleChange}></input></div>
-                    <div><input value={form.phone} name="phone" onChange={handleChange}></input></div>
-                    <button onClick={handleCancel}>취소</button>
-                    <button onClick={handleSubmit}>수정완료</button>
+                    <input value={form.name} name="name" onChange={handleChange}></input>
+                    <input value={form.phone} name="phone" onChange={handleChange}></input>
+
+                    <div className="ButtonContainer">
+                        <button onClick={handleCancel}>취소</button>
+                        <button onClick={handleSubmit}>수정완료</button>
+                    </div>
                 </form>
-            </li>
+            </li >
         )
     } else {
         return (

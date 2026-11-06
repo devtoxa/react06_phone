@@ -22,15 +22,23 @@ input {
   width: 300px;
   height: 200px;
   border: 1px solid black;
-  position:relative;
+  position: relative;
 }
-.Item .ButtonContainer{
-  position:absolute;
-  bottom:0;
-  right:0;
+
+.Item .ButtonContainer {
+  position: absolute;
+  bottom: 0;
+  right: 0;
 }
-.Item button{
-  border:0px;
+
+.Item button {
+  border: 0px;
   background-color: purple;
-  color:white;
+  color: white;
+}
+
+.Item input {
+  display: block;
+  margin: 0.2rem;
+
 }
