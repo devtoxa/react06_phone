@@ -1,32 +1,37 @@
-
 import { useState } from 'react';
 import './App.css'
-import Insert from './component/Insert'
-import List from './component/List'
+import Insert from './phoneComponent/Insert'
+import ListSearch from './phoneComponent/ListSearch'
+import List from './phoneComponent/ListSearch'
 function App() {
-
   const [contacts, setContacts] = useState([
-    { id: 1, name: '홍길동', phone: 'aaa-abc2-3333' },
-    { id: 2, name: '김자바', phone: 'aaa-def3-4444' },
-  ]);
-  const handleInsert = (newContact) => {
-    console.log('onInsert');
+    { id: 1, name: "홍길동", phone: '010-1111-2222' },
+    { id: 2, name: "김철수", phone: '010-9999-8888' },
+  ])
+  const handleAdd = (form) => {
+    const newContact = {
+      id: Date.now(),
+      name: form.name,
+      phone: form.phone
+    }
     setContacts([...contacts, newContact])
+    console.log(contacts)
   }
-  const handleDelete = (id) => {
-    setContacts(contacts.filter(contact => contact.id != id))
+
+  //3.삭제 핸들러
+  const onDelete = (id) => {
+    setContacts(contacts.filter((contact) => (contact.id != id)))
   }
-  const handleEdit = (updatedContact) => {
-    const updatedContacts = contacts.map(contact =>
-      contact.id === updatedContact.id ? updatedContact : contact
-    );
-    setContacts(updatedContacts);
-  };
+  // //4.검색 핸들러
+  // const filteredContacts = () => {
+  // }
+
   return (
-    <div className="App">
-      <Insert contacts={contacts} onInsert={handleInsert} />
-      <h2>contact list</h2>
-      <List contacts={contacts} onDelete={handleDelete} onEdit={handleEdit} />
+    <div>
+      <h2>전화번호부</h2>
+      <Insert onAdd={handleAdd} />
+      <ListSearch />
+      <List contacts={contacts} onDelete={onDelete}/>
     </div>
   )
 }
